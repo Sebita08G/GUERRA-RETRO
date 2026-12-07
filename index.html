@@ -3,75 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131d">
-  <meta name="description" content="GUERRA-RETRO: colección de juegos arcade web creados por Sebita08G.">
-  <title>GUERRA-RETRO — Arcade</title>
+  <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="GUERRA-RETRO: una colección arcade de videojuegos web creados por Sebita08G.">
+  <title>GUERRA-RETRO — Arcade Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scanlines" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="GUERRA-RETRO inicio"><span class="brand-mark">GR</span><span>GUERRA<span class="accent">-RETRO</span></span></a>
-    <a class="github-link" href="https://github.com/Sebita08G/GUERRA-RETRO" target="_blank" rel="noreferrer">Repositorio <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="#" aria-label="GUERRA-RETRO, inicio">
+      <span class="brand-icon">GR</span>
+      <span class="brand-name">GUERRA<span>-RETRO</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="system-status"><i></i> SYSTEM ONLINE</span>
+      <a class="github-link" href="https://github.com/Sebita08G/GUERRA-RETRO" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow"><span class="status-dot"></span> ARCADE COLLECTION</p>
-      <h1>INSERT COIN<span class="cursor">_</span></h1>
-      <p class="intro">Cuatro juegos. Cuatro desafíos. Una colección retro creada para jugar.</p>
-      <a class="scroll-link" href="#games">EXPLORAR JUEGOS <span aria-hidden="true">↓</span></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pixel-dot"></span> THE PERSONAL ARCADE</p>
+        <h1 id="hero-title">INSERT<br><span>COIN</span><b class="blink">_</b></h1>
+        <p class="hero-description">Una colección de juegos independientes.<br>Elige tu desafío y consigue el récord.</p>
+        <a class="jump-link" href="#game-library">EXPLORAR JUEGOS <span>▼</span></a>
+      </div>
+      <div class="hero-machine" aria-hidden="true">
+        <div class="machine-screen">
+          <div class="screen-top">GUERRA-RETRO <span>★ ★ ★</span></div>
+          <div class="screen-logo">PLAY<br><em>NOW!</em></div>
+          <div class="screen-bottom">PRESS START BUTTON</div>
+        </div>
+        <div class="machine-controls"><span></span><i></i><i></i><i></i></div>
+      </div>
+      <div class="hero-floor" aria-hidden="true"></div>
     </section>
 
-    <section class="games-section" id="games">
-      <div class="section-heading">
-        <div><p class="eyebrow">SELECCIONA TU PARTIDA</p><h2>ARCADE <span class="accent">ROOM</span></h2></div>
-        <span class="game-count">04 JUEGOS DISPONIBLES</span>
+    <section class="library" id="game-library" aria-labelledby="library-title">
+      <div class="section-topline"><span>PLAYER SELECT</span><span>EST. 2026</span></div>
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow">CHOOSE YOUR GAME</p>
+          <h2 id="library-title">GAME <span>SELECT</span></h2>
+        </div>
+        <div class="library-counter"><strong id="visible-count">04</strong><span>GAMES<br>AVAILABLE</span></div>
       </div>
-      <div class="game-grid">
-        <article class="game-card">
-          <a class="cover-link" href="games/robert-the-robot/index.html" aria-label="Jugar Robert The Robot">
-            <img src="https://raw.githubusercontent.com/Sebita08G/Robert-The-Robot/main/frontpage.png" alt="Portada de Robert The Robot" loading="lazy">
-            <span class="play-overlay">JUGAR <b>▶</b></span>
+
+      <div class="search-panel">
+        <label for="game-search">BUSCAR JUEGO</label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="game-search" type="search" placeholder="Escribe el nombre de un juego..." autocomplete="off">
+          <span class="search-key">SEARCH</span>
+        </div>
+        <p class="search-hint">BUSCA POR NOMBRE O TIPO DE JUEGO</p>
+      </div>
+
+      <div class="game-grid" id="game-grid">
+        <article class="game-card" data-search="robert the robot arcade reflejos huevos plataformas">
+          <a class="cover-link" href="Jocs%20SMX%202627/RobertTheRobot/index.html" aria-label="Jugar a Robert The Robot">
+            <img src="Jocs%20SMX%202627/RobertTheRobot/frontpage.png" alt="Portada de Robert The Robot" loading="lazy">
+            <span class="cover-scan" aria-hidden="true"></span>
+            <span class="play-overlay"><b>▶</b> INSERT COIN</span>
           </a>
-          <div class="card-info"><div><p class="game-number">01 / ARCADE</p><h3>Robert The Robot</h3></div><span class="arrow">↗</span></div>
-          <p class="description">Atrapa los huevos, esquiva las bananas y consigue la mejor puntuación.</p>
-          <a class="text-link" href="games/robert-the-robot/index.html">INICIAR JUEGO ↗</a>
+          <div class="card-details">
+            <div class="card-meta"><span>PLAYER 01</span><span class="genre">ARCADE</span></div>
+            <h3>ROBERT THE ROBOT</h3>
+            <p>Atrapa los huevos, esquiva las bananas y demuestra tus reflejos.</p>
+            <a class="launch-link" href="Jocs%20SMX%202627/RobertTheRobot/index.html">JUGAR AHORA <span>▶</span></a>
+          </div>
         </article>
 
-        <article class="game-card">
-          <a class="cover-link" href="games/nascar-crash/index.html" aria-label="Jugar Nascar Crash">
-            <img src="https://raw.githubusercontent.com/Sebita08G/NascarCrash/main/frontpage.png" alt="Portada de Nascar Crash" loading="lazy">
-            <span class="play-overlay">JUGAR <b>▶</b></span>
+        <article class="game-card" data-search="nascar infinite runner carreras coches racing velocidad">
+          <a class="cover-link" href="Jocs%20SMX%202627/NascarCrash/index.html" aria-label="Jugar a Nascar Infinite Runner">
+            <img src="Jocs%20SMX%202627/NascarCrash/frontpage.png" alt="Portada de Nascar Infinite Runner" loading="lazy">
+            <span class="cover-scan" aria-hidden="true"></span>
+            <span class="play-overlay"><b>▶</b> INSERT COIN</span>
           </a>
-          <div class="card-info"><div><p class="game-number">02 / RACING</p><h3>Nascar Crash</h3></div><span class="arrow">↗</span></div>
-          <p class="description">Acelera, cambia de carril y evita el tráfico en una carrera sin fin.</p>
-          <a class="text-link" href="games/nascar-crash/index.html">INICIAR JUEGO ↗</a>
+          <div class="card-details">
+            <div class="card-meta"><span>PLAYER 02</span><span class="genre">RACING</span></div>
+            <h3>NASCAR INFINITE RUNNER</h3>
+            <p>Pisa el acelerador, cambia de carril y evita a tus rivales.</p>
+            <a class="launch-link" href="Jocs%20SMX%202627/NascarCrash/index.html">JUGAR AHORA <span>▶</span></a>
+          </div>
         </article>
 
-        <article class="game-card">
-          <a class="cover-link" href="games/super-carlos-32/index.html" aria-label="Jugar Super Carlos 32">
-            <img src="https://raw.githubusercontent.com/Sebita08G/SuperCarlos32/main/frontpage.png" alt="Portada de Super Carlos 32" loading="lazy">
-            <span class="play-overlay">JUGAR <b>▶</b></span>
+        <article class="game-card" data-search="super carlos 32 aventura exploracion plataformas tesoro">
+          <a class="cover-link" href="Jocs%20SMX%202627/SuperCarlos32/index.html" aria-label="Jugar a Super Carlos 32">
+            <img src="Jocs%20SMX%202627/SuperCarlos32/frontpage.png" alt="Portada de Super Carlos 32" loading="lazy">
+            <span class="cover-scan" aria-hidden="true"></span>
+            <span class="play-overlay"><b>▶</b> INSERT COIN</span>
           </a>
-          <div class="card-info"><div><p class="game-number">03 / ADVENTURE</p><h3>Super Carlos 32</h3></div><span class="arrow">↗</span></div>
-          <p class="description">Explora niveles, supera obstáculos y descubre nuevas aventuras.</p>
-          <a class="text-link" href="games/super-carlos-32/index.html">INICIAR JUEGO ↗</a>
+          <div class="card-details">
+            <div class="card-meta"><span>PLAYER 03</span><span class="genre">ADVENTURE</span></div>
+            <h3>SUPER CARLOS 32</h3>
+            <p>Explora las islas, supera obstáculos y encuentra el tesoro.</p>
+            <a class="launch-link" href="Jocs%20SMX%202627/SuperCarlos32/index.html">JUGAR AHORA <span>▶</span></a>
+          </div>
         </article>
 
-        <article class="game-card">
-          <a class="cover-link" href="games/champions-pong/index.html" aria-label="Jugar Champions League Pong">
-            <img src="https://raw.githubusercontent.com/Sebita08G/UEFAChampionsLeague-s-PONG/main/frontpage.png" alt="Portada de UEFA Champions League's Pong" loading="lazy">
-            <span class="play-overlay">JUGAR <b>▶</b></span>
+        <article class="game-card" data-search="football pong champions league futbol deportes soccer">
+          <a class="cover-link" href="Jocs%20SMX%202627/UEFAChampionsLeague-s-PONG/index.html" aria-label="Jugar a Football Pong">
+            <img src="Jocs%20SMX%202627/UEFAChampionsLeague-s-PONG/frontpage.png" alt="Portada de Football Pong" loading="lazy">
+            <span class="cover-scan" aria-hidden="true"></span>
+            <span class="play-overlay"><b>▶</b> INSERT COIN</span>
           </a>
-          <div class="card-info"><div><p class="game-number">04 / SPORTS</p><h3>Champions Pong</h3></div><span class="arrow">↗</span></div>
-          <p class="description">Una versión futbolera del clásico Pong con ambiente de Champions.</p>
-          <a class="text-link" href="games/champions-pong/index.html">INICIAR JUEGO ↗</a>
+          <div class="card-details">
+            <div class="card-meta"><span>PLAYER 04</span><span class="genre">SPORTS</span></div>
+            <h3>FOOTBALL PONG</h3>
+            <p>Compite por la gloria europea en esta versión futbolera de Pong.</p>
+            <a class="launch-link" href="Jocs%20SMX%202627/UEFAChampionsLeague-s-PONG/index.html">JUGAR AHORA <span>▶</span></a>
+          </div>
         </article>
+      </div>
+      <div class="no-results" id="no-results" hidden>
+        <span>:(</span>
+        <h3>NO GAME FOUND</h3>
+        <p>No encontramos ningún juego con ese nombre. Prueba otra búsqueda.</p>
       </div>
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span> SEBITA08G</span><span>BUILT FOR THE LOVE OF GAMES <span class="accent">◆</span></span></footer>
+  <footer>
+    <span>© <span id="year"></span> SEBITA08G</span>
+    <span class="footer-center">MADE WITH <b>♥</b> AND PIXELS</span>
+    <span>GAME OVER? <a href="#game-library">TRY AGAIN ↗</a></span>
+  </footer>
 </body>
 </html>
