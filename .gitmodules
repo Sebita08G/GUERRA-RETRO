@@ -1,0 +1,12 @@
+[submodule "nascar-crash"]
+	path = games/nascar-crash
+	url = https://github.com/Sebita08G/NascarCrash.git
+[submodule "robert-the-robot"]
+	path = games/robert-the-robot
+	url = https://github.com/Sebita08G/Robert-The-Robot.git
+[submodule "super-carlos-32"]
+	path = games/super-carlos-32
+	url = https://github.com/Sebita08G/SuperCarlos32.git
+[submodule "champions-pong"]
+	path = games/champions-pong
+	url = https://github.com/Sebita08G/UEFAChampionsLeague-s-PONG.git
