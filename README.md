@@ -1,44 +1,51 @@
 # GUERRA-RETRO
 
-Colección de cuatro juegos web creados por **Sebita08G**.
+**GUERRA-RETRO** es una colección de cuatro videojuegos web creados por **Sebita08G**. El repositorio funciona como lanzador: muestra las portadas, permite buscar juegos y abre cada proyecto en su propia página.
 
-## Proyectos
+## Juegos
 
-| Juego | Carpeta | Repositorio original |
-|---|---|---|
-| Robert The Robot | `games/robert-the-robot` | [Robert-The-Robot](https://github.com/Sebita08G/Robert-The-Robot) |
-| Nascar Crash | `games/nascar-crash` | [NascarCrash](https://github.com/Sebita08G/NascarCrash) |
-| Super Carlos 32 | `games/super-carlos-32` | [SuperCarlos32](https://github.com/Sebita08G/SuperCarlos32) |
-| Champions Pong | `games/champions-pong` | [UEFAChampionsLeague-s-PONG](https://github.com/Sebita08G/UEFAChampionsLeague-s-PONG) |
+| Juego | Carpeta |
+|---|---|
+| Robert The Robot | `Jocs SMX 2627/RobertTheRobot` |
+| NASCAR Infinite Runner | `Jocs SMX 2627/NascarCrash` |
+| Super Carlos 32 | `Jocs SMX 2627/SuperCarlos32` |
+| Football Pong | `Jocs SMX 2627/UEFAChampionsLeague-s-PONG` |
 
 ## Estructura
 
-La página principal está en la raíz (`index.html`). Cada juego conserva su propio `index.html`, código y recursos dentro de su submódulo. Esto evita mezclar dependencias, nombres de archivos y assets entre proyectos.
-
-## Clonar correctamente
-
-Los juegos se mantienen como **Git submodules** para conservar sus repositorios originales y poder actualizarlos por separado. Es importante clonar con:
-
-```bash
-git clone --recurse-submodules https://github.com/Sebita08G/GUERRA-RETRO.git
+```text
+GUERRA-RETRO/
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+└── Jocs SMX 2627/
+    ├── RobertTheRobot/
+    ├── NascarCrash/
+    ├── SuperCarlos32/
+    └── UEFAChampionsLeague-s-PONG/
 ```
 
-Si ya clonaste el repositorio sin los juegos:
+Cada carpeta de juego conserva su propio HTML, CSS, JavaScript y recursos. Las portadas `frontpage.png` se sirven directamente desde sus respectivas carpetas.
 
-```bash
-git submodule update --init --recursive
-```
+## Lanzador
 
-Para actualizar los cuatro juegos a los commits registrados en este repositorio:
+La página principal incluye:
 
-```bash
-git submodule update --init --recursive
-```
+- Diseño visual arcade retro.
+- Cuatro tarjetas con portada, descripción y acceso directo.
+- Buscador en tiempo real por nombre, género y descripción.
+- Contador de resultados y mensaje cuando no hay coincidencias.
+- Diseño adaptable a escritorio y móvil.
+
+Los juegos se abren como páginas independientes. El lanzador no mezcla sus motores ni sus sistemas de control.
 
 ## Ejecutar localmente
 
-Abre `index.html` con un servidor estático local. Para que los enlaces de cada juego funcionen, clona siempre con `--recurse-submodules`.
+Puedes abrir `index.html` desde un servidor estático local. Por ejemplo, con la extensión Live Server de Visual Studio Code.
 
-## Publicación
+Si utilizas GitHub Pages, configura la publicación desde la rama principal y la carpeta raíz del repositorio. Los enlaces del lanzador son rutas relativas y las portadas están almacenadas en el propio repositorio.
 
-La portada utiliza rutas relativas a los submódulos. Para publicar toda la colección como un único sitio estático, el proceso de despliegue debe inicializar los submódulos antes de publicar los archivos.
+## Tecnologías
+
+HTML, CSS y JavaScript vanilla. NASCAR utiliza además Three.js mediante import map y CDN, tal como está configurado en su propio proyecto.
