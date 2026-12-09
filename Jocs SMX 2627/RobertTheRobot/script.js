@@ -5,6 +5,44 @@
   const pauseButton = document.getElementById('pauseButton');
   const restartButton = document.getElementById('restartButton');
 
+  // Audio: one randomly selected soundtrack per run, plus contextual effects.
+  const musicTracks = [new Audio('assets/audio/music/music1.mp3'), new Audio('assets/audio/music/music2.mp3')];
+  const invincibilityAudio = new Audio('assets/audio/music/Invincibility.mp3');
+  const soundEffects = {
+    banana: new Audio('assets/audio/sounds/banana.wav'),
+    dash: new Audio('assets/audio/sounds/dash.wav'),
+    get: new Audio('assets/audio/sounds/get.wav'),
+    throw: new Audio('assets/audio/sounds/throw.wav')
+  };
+  const selectedMusic = Math.random() < 0.5 ? musicTracks[0] : musicTracks[1];
+  let audioStarted = false;
+  let invincibilityAudioActive = false;
+  selectedMusic.loop = true;
+  invincibilityAudio.loop = true;
+  function playEffect(name) {
+    const audio = soundEffects[name];
+    if (!audio) return;
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  }
+  function startGameAudio() {
+    if (audioStarted) return;
+    audioStarted = true;
+    selectedMusic.volume = 0.35;
+    selectedMusic.play().catch(() => { audioStarted = false; });
+  }
+  function syncInvincibilityAudio(active) {
+    if (active && !invincibilityAudioActive) {
+      invincibilityAudioActive = true;
+      invincibilityAudio.currentTime = 0;
+      invincibilityAudio.play().catch(() => {});
+    } else if (!active && invincibilityAudioActive) {
+      invincibilityAudioActive = false;
+      invincibilityAudio.pause();
+      invincibilityAudio.currentTime = 0;
+    }
+  }
+
   const WIDTH = canvas.width;
   const HEIGHT = canvas.height;
 
@@ -133,6 +171,7 @@
     player.velocityX = player.dashDirection * 860;
     player.dashTimer = 0.22;
     player.dashCooldown = 0.55;
+    playEffect('dash');
     setRobotState('dash');
   }
 
@@ -297,6 +336,7 @@
         if (missa.frameIndex === 3) {
           // Each throw has a 20% banana chance. After four eggs in a row,
           // force a banana so at least one appears in every five throws.
+          playEffect('throw');
           throwsSinceStarPaddle++;
           if (throwsSinceStarPaddle >= 50) {
             spawnStarPaddleFromHand(missa.nextThrowSide);
@@ -390,6 +430,7 @@
       if (overlaps(playerHitbox, eggHitbox)) {
         eggs.splice(i, 1);
         eggsCaught++;
+        playEffect('get');
         if (eggsCaught % 100 === 0) {
           elephantCelebrationTimer = 5;
           elephantAnimationTimer = 0;
@@ -459,6 +500,7 @@
         if (!banana.hitPlayer) {
           banana.hitPlayer = true;
           triggerSlip();
+          playEffect('banana');
           bananas.splice(i, 1);
           continue;
         }
@@ -507,6 +549,7 @@
       };
       if (overlaps(playerHitbox, hitbox)) {
         player.invincibleTimer = 10;
+        syncInvincibilityAudio(true);
         player.invinciblePulse = 0;
         starPaddles.splice(i, 1);
         continue;
@@ -534,6 +577,7 @@
       }
     }
     player.invincibleTimer = Math.max(0, player.invincibleTimer - dt);
+    syncInvincibilityAudio(player.invincibleTimer > 0);
     if (player.invincibleTimer > 0) player.invinciblePulse += dt;
     player.dashCooldown = Math.max(0, player.dashCooldown - dt);
     const input = horizontalInput();
@@ -816,6 +860,7 @@
     player.frameIndex = 0;
     player.slipTimer = 0;
     player.invincibleTimer = 0;
+    syncInvincibilityAudio(false);
     player.invinciblePulse = 0;
     missa.throwing = false;
     missa.animationTimer = 0;
@@ -828,14 +873,23 @@
   }
 
   pauseButton.addEventListener('click', () => {
+    startGameAudio();
     if (gameOver) return;
     isPaused = !isPaused;
+    if (isPaused) {
+      selectedMusic.pause();
+      invincibilityAudio.pause();
+    } else {
+      if (audioStarted) selectedMusic.play().catch(() => {});
+      if (invincibilityAudioActive) invincibilityAudio.play().catch(() => {});
+    }
     pauseButton.textContent = isPaused ? 'CONTINUAR' : 'PAUSAR';
     keys.clear();
   });
   restartButton.addEventListener('click', restartGame);
 
   document.addEventListener('keydown', event => {
+    startGameAudio();
     if (isPaused || gameOver) return;
     const key = event.key;
     if (['ArrowLeft', 'ArrowRight', ' ', 'Shift'].includes(key)) event.preventDefault();
